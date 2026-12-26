@@ -1,0 +1,82 @@
+{
+  "DESIGN_NAME": "picorv32_soc",
+  "VERILOG_FILES": [
+    "dir::src/vendor/picorv32.v",
+    "dir::src/vendor/simpleuart.v",
+    "dir::src/boot_rom.v",
+    "dir::src/soc_ram.v",
+    "dir::src/picorv32_soc.v"
+  ],
+  "CLOCK_PORT": "clk",
+  "CLOCK_PERIOD": 20,
+  "CTS_SINK_CLUSTERING_SIZE": 10,
+  "PDK": "sky130A",
+  "STD_CELL_LIBRARY": "sky130_fd_sc_hd",
+  "PRIMARY_GDSII_STREAMOUT_TOOL": "klayout",
+  "GRT_ANTENNA_MARGIN": 10,
+  "RUN_MAGIC_STREAMOUT": false,
+  "RUN_KLAYOUT_XOR": false,
+  "ERROR_ON_MAGIC_DRC": false,
+  "MAGICRC": "dir::magic_sram.magicrc",
+  "STA_CORNERS": [
+    "min_tt_025C_1v80",
+    "nom_tt_025C_1v80",
+    "max_tt_025C_1v80"
+  ],
+  "RSZ_CORNERS": [
+    "min_tt_025C_1v80",
+    "max_tt_025C_1v80"
+  ],
+  "FP_SIZING": "absolute",
+  "DIE_AREA": [
+    0,
+    0,
+    900,
+    760
+  ],
+  "CORE_AREA": [
+    20,
+    20,
+    880,
+    740
+  ],
+  "VDD_NETS": [
+    "VPWR"
+  ],
+  "GND_NETS": [
+    "VGND"
+  ],
+  "MACROS": {
+    "sky130_sram_1kbyte_1rw1r_32x256_8": {
+      "vh": [
+        "dir::src/sram_macro.vh"
+      ],
+      "gds": [
+        "pdk_dir::libs.ref/sky130_sram_macros/gds/sky130_sram_1kbyte_1rw1r_32x256_8.gds"
+      ],
+      "lef": [
+        "pdk_dir::libs.ref/sky130_sram_macros/lef/sky130_sram_1kbyte_1rw1r_32x256_8.lef"
+      ],
+      "lib": {
+        "*_tt_025C_1v80": [
+          "pdk_dir::libs.ref/sky130_sram_macros/lib/sky130_sram_1kbyte_1rw1r_32x256_8_TT_1p8V_25C.lib"
+        ]
+      },
+      "spice": [
+        "pdk_dir::libs.ref/sky130_sram_macros/spice/sky130_sram_1kbyte_1rw1r_32x256_8.spice"
+      ],
+      "instances": {
+        "u_ram.gen_sram.u_sram": {
+          "location": [
+            350,
+            160
+          ],
+          "orientation": "N"
+        }
+      }
+    }
+  },
+  "PDN_MACRO_CONNECTIONS": [
+    "u_ram\\.gen_sram\\.u_sram VPWR VGND vccd1 vssd1"
+  ]
+}

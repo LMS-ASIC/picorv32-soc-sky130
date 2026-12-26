@@ -1,0 +1,5 @@
+{
+  "VERILOG_DEFINES": ["SOC_BUFFER_SRAM_READ"],
+  "MACRO_PLACEMENT_CFG": "dir::sram_read_buffers.placement.cfg",
+  "RSZ_DONT_TOUCH_RX": "^u_ram[.]gen_sram[.]gen_read_buffer"
+}

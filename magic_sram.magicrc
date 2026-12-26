@@ -1,0 +1,34 @@
+# OpenRAM's mask-adjustment and boundary layers must stay in the original GDS.
+# KLayout writes that GDS. Magic recognizes these pairs as non-layout inputs
+# when it opens the macro for the SoC abstract LEF.
+set magic_pdk_dir [file join $::env(PDK_ROOT) sky130A libs.tech magic]
+source [file join $magic_pdk_dir sky130A.magicrc]
+
+set original [open [file join $magic_pdk_dir sky130A.tech] r]
+set tech_data [read $original]
+close $original
+
+set extra_ignore {}
+set extra_calma {}
+foreach {layer_name layer datatype} {
+    SRAM_CFOM_ADD   22 21
+    SRAM_CFOM_DROP  22 22
+    SRAM_CP1M_DROP  33 42
+    SRAM_CP1M_ADD   33 43
+    SRAM_BOUNDARY  235  0
+} {
+    lappend extra_ignore " ignore $layer_name"
+    lappend extra_calma " calma $layer_name $layer $datatype"
+}
+
+if {![regsub -line {^ ignore NPC$} $tech_data "&\n[join $extra_ignore \n]" tech_data] ||
+    ![regsub -line {^ calma NPC 95 20$} $tech_data "&\n[join $extra_calma \n]" tech_data]} {
+    error "Cannot apply the SRAM input-layer map to this Magic technology file."
+}
+
+set local_tech [file tempfile tech_path /tmp/soc_sram_XXXXXX.tech]
+puts -nonewline $local_tech $tech_data
+close $local_tech
+# Magic reopens the tech file when switching DRC styles. The container owns
+# this temporary file until the flow exits.
+tech load $tech_path
