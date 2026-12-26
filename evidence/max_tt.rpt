@@ -1,0 +1,39 @@
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+u_ram.gen_sram.u_sram/addr0[7]          0.040000    0.355222   -0.315222 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[5]          0.040000    0.310514   -0.270514 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[4]          0.040000    0.281416   -0.241416 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[2]          0.040000    0.247108   -0.207108 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[1]          0.040000    0.227003   -0.187003 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[3]          0.040000    0.214700   -0.174700 (VIOLATED)
+u_ram.gen_sram.u_sram/wmask0[0]         0.040000    0.199992   -0.159992 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[0]          0.040000    0.191593   -0.151593 (VIOLATED)
+u_ram.gen_sram.u_sram/addr0[6]          0.040000    0.158216   -0.118216 (VIOLATED)
+u_ram.gen_sram.u_sram/wmask0[2]         0.040000    0.157516   -0.117516 (VIOLATED)
+u_ram.gen_sram.u_sram/wmask0[1]         0.040000    0.154217   -0.114217 (VIOLATED)
+u_ram.gen_sram.u_sram/wmask0[3]         0.040000    0.151890   -0.111890 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_4_5__f_clk/X                      10     21    -11 (VIOLATED)
+clkbuf_4_6__f_clk/X                      10     19     -9 (VIOLATED)
+clkbuf_4_0__f_clk/X                      10     15     -5 (VIOLATED)
+clkbuf_4_4__f_clk/X                      10     15     -5 (VIOLATED)
+clkbuf_4_11__f_clk/X                     10     14     -4 (VIOLATED)
+clkbuf_4_7__f_clk/X                      10     14     -4 (VIOLATED)
+clkbuf_4_10__f_clk/X                     10     13     -3 (VIOLATED)
+clkbuf_4_12__f_clk/X                     10     13     -3 (VIOLATED)
+clkbuf_4_13__f_clk/X                     10     13     -3 (VIOLATED)
+clkbuf_4_1__f_clk/X                      10     13     -3 (VIOLATED)
+clkbuf_4_3__f_clk/X                      10     13     -3 (VIOLATED)
+_06704_/X                                10     11        (VIOLATED)
+fanout291/X                              10     11        (VIOLATED)
+fanout325/X                              10     11        (VIOLATED)
+fanout418/X                              10     11        (VIOLATED)
+fanout538/X                              10     11        (VIOLATED)
+fanout70/X                               10     11        (VIOLATED)
+fanout812/X                              10     11        (VIOLATED)

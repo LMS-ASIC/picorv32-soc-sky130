@@ -1,0 +1,33 @@
+{
+  "sta": {
+    "timing__hold__ws__corner:min_tt_025C_1v80": 0.158491,
+    "timing__setup__ws__corner:min_tt_025C_1v80": 6.905982,
+    "timing__hold__tns__corner:min_tt_025C_1v80": 0,
+    "timing__setup__tns__corner:min_tt_025C_1v80": 0,
+    "timing__hold__ws": 0.158491,
+    "timing__setup__ws": 6.810726,
+    "timing__hold__tns": 0,
+    "timing__setup__tns": 0,
+    "timing__hold__ws__corner:nom_tt_025C_1v80": 0.160084,
+    "timing__setup__ws__corner:nom_tt_025C_1v80": 6.854037,
+    "timing__hold__tns__corner:nom_tt_025C_1v80": 0,
+    "timing__setup__tns__corner:nom_tt_025C_1v80": 0,
+    "timing__hold__ws__corner:max_tt_025C_1v80": 0.161563,
+    "timing__setup__ws__corner:max_tt_025C_1v80": 6.810726,
+    "timing__hold__tns__corner:max_tt_025C_1v80": 0,
+    "timing__setup__tns__corner:max_tt_025C_1v80": 0
+  },
+  "physical": {
+    "design__instance__area": 301297,
+    "design__instance__utilization": 0.48804,
+    "power__total": 0.010571695864200592,
+    "antenna__violating__nets": 0,
+    "antenna__violating__pins": 0,
+    "design__max_slew_violation__count": 12,
+    "design__max_cap_violation__count": 0,
+    "design__max_fanout_violation__count": 18
+  },
+  "klayout__drc_error__count": 0,
+  "design__lvs_error__count": 0,
+  "magic__drc_error__count": 2832133
+}
